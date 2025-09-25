@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Top Engineering Colleges in India - Resources</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="resources_style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- For graphs -->
+</head>
+<body>
+  <div class="container">
+    <h1>Famous Engineering Colleges in India</h1>
+    <p class="description">
+      Updated list of top-ranked engineering institutes and important info based on recent data and user interests.
+    </p>
+
+    <section class="college-list">
+      <article class="college-card">
+        <h2><a href="https://www.iitb.ac.in/" target="_blank" rel="noopener noreferrer" class="college-link">Indian Institute of Technology Bombay (IIT Bombay)</a></h2>
+        <p>Location: Mumbai, Maharashtra</p>
+        <p>Known for engineering excellence and revered in academia and industry.</p>
+      </article>
+
+      <article class="college-card">
+        <h2><a href="https://home.iitd.ac.in/" target="_blank" rel="noopener noreferrer" class="college-link">Indian Institute of Technology Delhi (IIT Delhi)</a></h2>
+        <p>Location: Delhi</p>
+        <p>Famous for research, innovation, and entrepreneurial ecosystem.</p>
+      </article>
+
+      <article class="college-card">
+        <h2><a href="https://www.bits-pilani.ac.in/" target="_blank" rel="noopener noreferrer" class="college-link">Birla Institute of Technology and Science, Pilani (BITS Pilani)</a></h2>
+        <p>Location: Pilani, Rajasthan</p>
+        <p>Private institute known for strong industry connections and diverse courses.</p>
+      </article>
+
+      <article class="college-card">
+        <h2><a href="https://dtu.ac.in/" target="_blank" rel="noopener noreferrer" class="college-link">Delhi Technological University (DTU)</a></h2>
+        <p>Location: Delhi</p>
+        <p>Well-known for rigorous engineering programs and competitive admissions.</p>
+      </article>
+
+      <article class="college-card">
+        <h2><a href="https://nsut.ac.in/" target="_blank" rel="noopener noreferrer" class="college-link">Netaji Subhas University of Technology (NSUT)</a></h2>
+        <p>Location: Delhi</p>
+        <p>Popular for specialization in engineering streams and research emphasis.</p>
+      </article>
+
+      <article class="college-card">
+        <h2><a href="https://igdtuw.ac.in/" target="_blank" rel="noopener noreferrer" class="college-link">Indira Gandhi Delhi Technical University for Women (IGDTUW)</a></h2>
+        <p>Location: Delhi</p>
+        <p>Premier women’s engineering university focusing on empowering women in tech.</p>
+      </article>
+    </section>
+
+    <section class="graphs-section horizontal-graphs">
+      <div class="graph-container">
+        <h2>Engineering Education Trends</h2>
+        <canvas id="graphsChart"></canvas>
+        <p class="graph-explanation">
+          This chart shows the yearly intake trends at top IITs and private engineering colleges alongside employment rates by branch.
+        </p>
+      </div>
+
+      <div class="graph-container">
+        <h2>Placement Ratios at Top Engineering Colleges</h2>
+        <canvas id="placementChart"></canvas>
+        <p class="graph-explanation">
+          Placement rates (%) for various colleges showcasing industry acceptance and employability.
+        </p>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const ctx = document.getElementById('graphsChart').getContext('2d');
+    const graphsChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['IIT Bombay', 'IIT Delhi', 'BITS Pilani', 'NIT Trichy', 'IIT Kanpur'],
+        datasets: [{
+          label: 'Annual Student Intake',
+          data: [1200, 1000, 1400, 1100, 950],
+          backgroundColor: 'rgba(255, 42, 168, 0.7)'
+        }, {
+          label: 'Graduate Employment Rate (%)',
+          data: [95, 92, 90, 88, 93],
+          type: 'line',
+          borderColor: '#18faff',
+          borderWidth: 3,
+          fill: false,
+          yAxisID: 'y1'
+        }]
+      },
+      options: {
+        scales: {
+          y: {
+            beginAtZero: true,
+            position: 'left',
+            title: {
+              display: true,
+              text: 'Students'
+            }
+          },
+          y1: {
+            beginAtZero: true,
+            position: 'right',
+            max: 100,
+            title: {
+              display: true,
+              text: 'Employment Rate (%)'
+            },
+            grid: {
+              drawOnChartArea: false
+            }
+          }
+        },
+        plugins: {
+          legend: {
+            labels: { color: 'white' }
+          }
+        },
+        responsive: true,
+        maintainAspectRatio: false
+      }
+    });
+
+    const ctx2 = document.getElementById('placementChart').getContext('2d');
+    const placementChart = new Chart(ctx2, {
+      type: 'pie',
+      data: {
+        labels: ['IIT Bombay', 'IIT Delhi', 'BITS Pilani', 'DTU', 'NSUT', 'IGDTUW'],
+        datasets: [{
+          label: 'Placement Rate (%)',
+          data: [96, 94, 89, 87, 85, 83],
+          backgroundColor: [
+            '#ff4081',
+            '#18faff',
+            '#ff2aa8',
+            '#9c27b0',
+            '#00bcd4',
+            '#ff5722'
+          ],
+        }]
+      },
+      options: {
+        plugins: {
+          legend: {
+            labels: { color: 'white' },
+            position: 'right',
+          },
+          tooltip: { enabled: true }
+        },
+        responsive: true,
+        maintainAspectRatio: false
+      }
+    });
+  </script>
+</body>
+</html>

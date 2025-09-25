@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Computer Science Quiz</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="quiz_test_style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Introductory Computer Science Quiz</h1>
+    <p class="instructions">Instructions: This quiz contains 10 multiple-choice questions. Each question is 1 mark. No time limit. Select the best answer and click "Submit" to check your answers.</p>
+
+    <form id="quizForm">
+      <div class="question-block" data-question="1">
+        <p class="question">1. What does CPU stand for?</p>
+        <label><input type="radio" name="q1" value="A" /> Central Processing Unit</label>
+        <label><input type="radio" name="q1" value="B" /> Control Processing Unit</label>
+        <label><input type="radio" name="q1" value="C" /> Central Print Unit</label>
+        <label><input type="radio" name="q1" value="D" /> Computer Processing Unit</label>
+        <div class="explanation"></div>
+      </div>
+
+      <div class="question-block" data-question="2">
+        <p class="question">2. Which of the following is a programming language?</p>
+        <label><input type="radio" name="q2" value="A" /> HTML</label>
+        <label><input type="radio" name="q2" value="B" /> CSS</label>
+        <label><input type="radio" name="q2" value="C" /> Python</label>
+        <label><input type="radio" name="q2" value="D" /> HTTP</label>
+        <div class="explanation"></div>
+      </div>
+
+      <div class="question-block" data-question="3">
+        <p class="question">3. What does RAM stand for?</p>
+        <label><input type="radio" name="q3" value="A" /> Read Access Memory</label>
+        <label><input type="radio" name="q3" value="B" /> Random Access Memory</label>
+        <label><input type="radio" name="q3" value="C" /> Run Accept Memory</label>
+        <label><input type="radio" name="q3" value="D" /> Real Access Memory</label>
+        <div class="explanation"></div>
+      </div>
+
+      <div class="question-block" data-question="4">
+        <p class="question">4. Which one is an example of an operating system?</p>
+        <label><input type="radio" name="q4" value="A" /> Firefox</label>
+        <label><input type="radio" name="q4" value="B" /> Windows</label>
+        <label><input type="radio" name="q4" value="C" /> Google</label>
+        <label><input type="radio" name="q4" value="D" /> Microsoft Office</label>
+        <div class="explanation"></div>
+      </div>
+
+      <div class="question-block" data-question="5">
+        <p class="question">5. Which data type is used to represent true or false values?</p>
+        <label><input type="radio" name="q5" value="A" /> Integer</label>
+        <label><input type="radio" name="q5" value="B" /> String</label>
+        <label><input type="radio" name="q5" value="C" /> Boolean</label>
+        <label><input type="radio" name="q5" value="D" /> Float</label>
+        <div class="explanation"></div>
+      </div>
+
+      <div class="question-block" data-question="6">
+        <p class="question">6. What is the binary representation base?</p>
+        <label><input type="radio" name="q6" value="A" /> 16</label>
+        <label><input type="radio" name="q6" value="B" /> 10</label>
+        <label><input type="radio" name="q6" value="C" /> 2</label>
+        <label><input type="radio" name="q6" value="D" /> 8</label>
+        <div class="explanation"></div>
+      </div>
+
+      <div class="question-block" data-question="7">
+        <p class="question">7. Which symbol is used for comments in Python?</p>
+        <label><input type="radio" name="q7" value="A" /> //</label>
+        <label><input type="radio" name="q7" value="B" /> <!-- --> </label>
+        <label><input type="radio" name="q7" value="C" /> #</label>
+        <label><input type="radio" name="q7" value="D" /> /**/</label>
+        <div class="explanation"></div>
+      </div>
+
+      <div class="question-block" data-question="8">
+        <p class="question">8. What does HTTP stand for?</p>
+        <label><input type="radio" name="q8" value="A" /> HyperText Transfer Protocol</label>
+        <label><input type="radio" name="q8" value="B" /> HyperText Transmission Protocol</label>
+        <label><input type="radio" name="q8" value="C" /> HyperTool Transfer Protocol</label>
+        <label><input type="radio" name="q8" value="D" /> HyperTool Transmission Protocol</label>
+        <div class="explanation"></div>
+      </div>
+
+      <div class="question-block" data-question="9">
+        <p class="question">9. What is the main function of a compiler?</p>
+        <label><input type="radio" name="q9" value="A" /> To execute code directly</label>
+        <label><input type="radio" name="q9" value="B" /> To translate code into machine language</label>
+        <label><input type="radio" name="q9" value="C" /> To debug errors</label>
+        <label><input type="radio" name="q9" value="D" /> To provide user interface</label>
+        <div class="explanation"></div>
+      </div>
+
+      <div class="question-block" data-question="10">
+        <p class="question">10. Which of the following is NOT a programming paradigm?</p>
+        <label><input type="radio" name="q10" value="A" /> Procedural</label>
+        <label><input type="radio" name="q10" value="B" /> Functional</label>
+        <label><input type="radio" name="q10" value="C" /> Object-Oriented</label>
+        <label><input type="radio" name="q10" value="D" /> Relational</label>
+        <div class="explanation"></div>
+      </div>
+
+      <button type="submit" class="btn">Submit</button>
+    </form>
+
+    <div id="scoreContainer" class="score-container" style="display:none;">
+      <h2>Your Score: <span id="score"></span>/10</h2>
+    </div>
+
+    <div id="exploreButtonContainer" style="text-align:center; margin-top:20px; display:none;">
+      <button id="exploreButton" class="btn">Return Explore Domains</button>
+    </div>
+  </div>
+
+  <script>
+    const answers = {
+      q1: { correct: 'A', explanation: 'CPU stands for Central Processing Unit which interprets and executes instructions.' },
+      q2: { correct: 'C', explanation: 'Python is a programming language, HTML and CSS are markup and style languages.' },
+      q3: { correct: 'B', explanation: 'RAM stands for Random Access Memory, used for temporary data storage.' },
+      q4: { correct: 'B', explanation: 'Windows is an operating system; Firefox is a browser.' },
+      q5: { correct: 'C', explanation: 'Boolean data type represents true/false values.' },
+      q6: { correct: 'C', explanation: 'Binary is in base 2.' },
+      q7: { correct: 'C', explanation: 'In Python, comments start with #.' },
+      q8: { correct: 'A', explanation: 'HTTP stands for HyperText Transfer Protocol.' },
+      q9: { correct: 'B', explanation: 'Compiler translates source code to machine code.' },
+      q10: { correct: 'D', explanation: 'Relational is a database model, not a programming paradigm.' }
+    };
+
+    const quizForm = document.getElementById('quizForm');
+    const scoreContainer = document.getElementById('scoreContainer');
+    const scoreDisplay = document.getElementById('score');
+    const exploreButtonContainer = document.getElementById('exploreButtonContainer');
+    const exploreButton = document.getElementById('exploreButton');
+
+    quizForm.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      let score = 0;
+
+      for (let i = 1; i <= 10; i++) {
+        const qName = 'q' + i;
+        const questionBlock = document.querySelector(`.question-block[data-question="${i}"]`);
+        const selectedInput = quizForm[qName].value;
+        const correctAns = answers[qName].correct;
+        const explanationText = answers[qName].explanation;
+        const labels = questionBlock.querySelectorAll('label');
+
+        labels.forEach(label => {
+          label.classList.remove('correct');
+          label.classList.remove('wrong');
+        });
+
+        labels.forEach(label => {
+          const input = label.querySelector('input');
+          if (input.value === correctAns) {
+            label.classList.add('correct');
+          }
+          if (input.checked && input.value !== correctAns) {
+            label.classList.add('wrong');
+          }
+        });
+
+        questionBlock.querySelector('.explanation').textContent = explanationText;
+
+        if (selectedInput === correctAns) {
+          score++;
+        }
+      }
+
+      scoreDisplay.textContent = score;
+      scoreContainer.style.display = 'block';
+
+      // Show return explore domains button
+      exploreButtonContainer.style.display = 'block';
+
+      scoreContainer.scrollIntoView({ behavior: "smooth" });
+    });
+
+    exploreButton.addEventListener('click', () => {
+      location.href = 'explore_domains.html';
+    });
+  </script>
+</body>
+</html>

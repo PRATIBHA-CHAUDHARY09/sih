@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Personal Details | School Student</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="school_personal_style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Personal Details</h1>
+
+    <form id="personalForm" onsubmit="return handleSubmit();">
+      <label for="name">Name:</label>
+      <input type="text" id="name" required />
+
+      <label for="age">Age:</label>
+      <input type="number" id="age" min="10" max="20" required />
+
+      <label for="classSelect">Class:</label>
+      <select id="classSelect" required>
+        <option value="" disabled selected>Select your class</option>
+        <option value="9">9th</option>
+        <option value="10">10th</option>
+        <option value="11">11th</option>
+        <option value="12">12th</option>
+      </select>
+
+      <!-- Stream section: shows only if class 11 or 12 selected -->
+      <div id="streamSection" style="display:none;">
+        <label for="streamSelect">Which stream?</label>
+        <select id="streamSelect">
+          <option value="" disabled selected>Select stream</option>
+          <option value="Science">Science stream</option>
+          <option value="Commerce">Commerce stream</option>
+          <option value="Humanities">Humanities stream</option>
+        </select>
+      </div>
+
+      <label for="interestSelect">Area of Interest:</label>
+      <div class="interest-select-container">
+        <select id="interestSelect">
+          <option value="" disabled selected>Select an option</option>
+          <option value="Computer Science">Computer Science</option>
+          <option value="Mathematics">Mathematics</option>
+          <option value="Physics">Physics</option>
+          <option value="Chemistry">Chemistry</option>
+          <option value="Biology">Biology</option>
+          <option value="Economics">Economics</option>
+          <option value="History">History</option>
+          <option value="Literature">Literature</option>
+          <option value="Others">Others</option>
+        </select>
+        <button type="button" id="addSelectedInterestBtn">Add</button>
+      </div>
+
+      <!-- Container for selected interests -->
+      <div id="selectedInterests" class="interest-container" aria-live="polite"></div>
+
+      <p class="other-instruction">If your area is not listed, choose <strong>Others</strong> and add below:</p>
+
+      <div id="otherInterestSection" style="display:none;">
+        <input type="text" id="otherInterestInput" placeholder="Enter other interest" />
+        <button type="button" id="addInterestBtn">Add</button>
+      </div>
+
+      <br />
+      <button type="submit" class="submit-btn">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    const classSelect = document.getElementById('classSelect');
+    const streamSection = document.getElementById('streamSection');
+    const interestSelect = document.getElementById('interestSelect');
+    const addSelectedInterestBtn = document.getElementById('addSelectedInterestBtn');
+    const selectedInterests = document.getElementById('selectedInterests');
+    const otherInterestSection = document.getElementById('otherInterestSection');
+    const otherInterestInput = document.getElementById('otherInterestInput');
+    const addInterestBtn = document.getElementById('addInterestBtn');
+
+    // Show/hide stream dropdown based on class selection
+    classSelect.addEventListener('change', () => {
+      if (classSelect.value === '11' || classSelect.value === '12') {
+        streamSection.style.display = 'block';
+      } else {
+        streamSection.style.display = 'none';
+        document.getElementById('streamSelect').value = '';
+      }
+    });
+
+    // Maintain a Set to track selected interests (prevent duplicates)
+    const interestsSet = new Set();
+
+    // Add selected option from dropdown
+    addSelectedInterestBtn.addEventListener('click', () => {
+      const val = interestSelect.value;
+      if (!val) {
+        alert('Please select an interest.');
+        return;
+      }
+
+      if (val === 'Others') {
+        otherInterestSection.style.display = 'flex';
+        interestSelect.value = ""; // Reset dropdown
+        return;
+      }
+
+      if (!interestsSet.has(val)) {
+        const box = createInterestBox(val);
+        selectedInterests.appendChild(box);
+        interestsSet.add(val);
+      } else {
+        alert('Already added this interest.');
+      }
+      interestSelect.value = ""; // Reset dropdown after adding
+    });
+
+    // Add other interest from input field
+    addInterestBtn.addEventListener('click', () => {
+      const val = otherInterestInput.value.trim();
+      if (val) {
+        if (!interestsSet.has(val)) {
+          const box = createInterestBox(val);
+          selectedInterests.appendChild(box);
+          interestsSet.add(val);
+          otherInterestInput.value = '';
+        } else {
+          alert('Already added this interest.');
+        }
+      }
+    });
+
+    // Helper to create removable interest box
+    function createInterestBox(text) {
+      const box = document.createElement('div');
+      box.className = 'interest-box';
+      box.textContent = text;
+
+      const closeBtn = document.createElement('span');
+      closeBtn.textContent = '×';
+      closeBtn.className = 'close-btn';
+      closeBtn.onclick = () => {
+        box.remove();
+        interestsSet.delete(text);
+      };
+
+      box.appendChild(closeBtn);
+      return box;
+    }
+
+    // Form submission handler
+   function handleSubmit() {
+  const name = document.getElementById('name').value.trim();
+  const age = document.getElementById('age').value.trim();
+  const studentClass = classSelect.value;
+  const stream = document.getElementById('streamSelect').value;
+  const interests = Array.from(selectedInterests.querySelectorAll('.interest-box'))
+    .map(box => box.firstChild.textContent);
+
+  if (!name || !age || !studentClass) {
+    alert('Please fill all required fields.');
+    return false;
+  }
+  if ((studentClass === '11' || studentClass === '12') && !stream) {
+    alert('Please select your stream.');
+    return false;
+  }
+  if (interests.length === 0) {
+    alert('Please select at least one area of interest.');
+    return false;
+  }
+
+  // Placeholder alert replaced by navigation
+  // alert('Collected Data:\n' + JSON.stringify({ name, age, studentClass, stream, interests }, null, 2));
+
+  // Navigate to Quiz Intro page
+  location.href = 'quiz_intro.html';
+
+  return false; // prevent form actual submission
+}
+
+  </script>
+</body>
+</html>
+

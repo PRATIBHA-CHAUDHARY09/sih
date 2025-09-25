@@ -1,0 +1,162 @@
+body, html {
+  margin: 0; padding: 0;
+  background: #17172b;
+  color: #fff;
+  font-family: 'Montserrat', Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+.container {
+  max-width: 1100px;
+  width: 100%;
+  background: rgba(35,36,73,0.85);
+  border-radius: 16px;
+  padding: 3rem 3rem 4rem 3rem;
+  box-shadow: 0 0 30px rgba(255, 42, 168, 0.67);
+  box-sizing: border-box;
+  text-align: center;
+}
+
+h2.intro-text {
+  font-weight: 600;
+  font-size: 1.6rem;
+  margin-bottom: 2.5rem;
+  color: #ccc;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.4;
+}
+
+.options-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: nowrap;
+}
+
+.option-box {
+  background: #232449cc;
+  border-radius: 16px;
+  flex: 1 1 calc(25% - 1.5rem);
+  max-width: calc(25% - 1.5rem);
+  box-shadow: 0 0 15px rgba(255, 42, 168, 0.45);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 210px;
+  box-sizing: border-box;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.3s ease;
+}
+
+.option-box:hover {
+  transform: translateY(-6px);
+}
+
+.option-box img {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 1.4rem;
+  user-select: none;
+}
+
+.btn {
+  background: linear-gradient(90deg, #18faff 40%, #ff2aa8 95%);
+  border: none;
+  color: #191621;
+  padding: 0.9rem 1.8rem;
+  font-weight: 700;
+  font-size: 1rem;
+  border-radius: 24px;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(255, 42, 168, 0.6);
+  transition: background 0.3s ease;
+  user-select: none;
+  width: 100%;
+  max-width: 100%;
+}
+
+.btn:hover {
+  background: linear-gradient(90deg, #ff2aa8 40%, #18faff 95%);
+}
+
+.others-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  border-radius: 16px;
+  background: linear-gradient(90deg, #18faff 40%, #ff2aa8 95%);
+  box-shadow: 0 0 15px rgba(255, 42, 168, 0.6);
+  padding: 1.6rem 0;
+  user-select: none;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+  height: 220px; /* match other option box height */
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: #191621;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.others-box:hover {
+  background: linear-gradient(90deg, #ff2aa8 40%, #18faff 95%);
+  box-shadow: 0 0 25px rgba(255, 42, 168, 0.8);
+}
+
+/* New styles for Explore Resources button container */
+.explore-resources-container {
+  margin-top: 2.5rem;
+  text-align: center;
+}
+
+.explore-resources-container .btn {
+  width: 240px;
+  max-width: 100%;
+  padding: 1rem 1.5rem;
+  font-size: 1.15rem;
+  border-radius: 30px;
+  box-shadow: 0 0 18px rgba(255, 42, 168, 0.8);
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .options-row {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .options-row {
+    flex-wrap: wrap;
+  }
+  .option-box {
+    flex: 1 1 calc(50% - 1rem);
+    max-width: calc(50% - 1rem);
+    margin-bottom: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .option-box {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+  .container {
+    padding: 2rem 1rem 3rem 1rem;
+  }
+  h2.intro-text {
+    font-size: 1.3rem;
+    max-width: 95vw;
+  }
+}

@@ -1,0 +1,56 @@
+body, html {
+  margin: 0; padding: 0;
+  font-family: 'Montserrat', Arial, sans-serif;
+  background: #17172b;
+  color: #fff;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.container {
+  background: #232449cc;
+  padding: 3rem 4rem;
+  border-radius: 18px;
+  box-shadow: 0 0 30px #ff2aa8aa;
+  max-width: 480px;
+  width: 90%;
+}
+
+h1 {
+  font-weight: 900;
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  background: linear-gradient(90deg, #18faff 60%, #ff2aa8 90%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+p {
+  font-size: 1.3rem;
+  margin-bottom: 2.5rem;
+  color: #ddd;
+}
+
+.btn {
+  cursor: pointer;
+  background: linear-gradient(90deg, #18faff 40%, #ff2aa8 95%);
+  border: none;
+  color: #191621;
+  padding: 1rem 3.5rem;
+  border-radius: 24px;
+  font-weight: 700;
+  font-size: 1.3rem;
+  box-shadow: 0 0 20px #ff2aa888;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background: linear-gradient(90deg, #ff2aa8 40%, #18faff 95%);
+}

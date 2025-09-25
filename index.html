@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DISHA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <!-- Small fixed Katzine logo on top-left -->
+  <div class="logo-tag">Katzine</div> <!-- unchanged -->
+
+  <div class="container">
+    <main class="main-content">
+      <div class="site-title-container">
+        <h1 class="site-title">DISHA</h1>
+        
+      </div>
+
+      <p class="info-text">
+        Explore streams, courses, and careers with confidence.<br/>
+        Our platform helps you choose the best path and plan for success.<br/>
+        Trusted, simple, and personalized just for you.
+      </p>
+
+      <hr class="divider" />
+      <div class="login-signup-prompt">Log in / Sign up to use</div>
+
+      <div class="auth-box">
+        <div class="tabs">
+          <button class="tab active" id="login-tab" onclick="showTab('login')">Login</button>
+          <button class="tab" id="signup-tab" onclick="showTab('signup')">Sign Up</button>
+        </div>
+
+        <div class="tab-content" id="login">
+          <input type="email" placeholder="Email" required />
+          <input type="password" placeholder="Password" required />
+          <button class="btn primary-btn" onclick="location.href='student_type.html'">Login</button>
+          <div class="social-login">
+            <button class="btn google-btn">Login with Google</button>
+            <button class="btn github-btn">Login with GitHub</button>
+          </div>
+        </div>
+
+        <div class="tab-content" id="signup" style="display:none;">
+          <input type="text" placeholder="Full Name" required />
+          <input type="email" placeholder="Email" required />
+          <input type="password" placeholder="Password" required />
+          <button class="btn primary-btn" onclick="location.href='student_type.html'">Sign Up</button>
+          <div class="social-login">
+            <button class="btn google-btn">Sign Up with Google</button>
+            <button class="btn github-btn">Sign Up with GitHub</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function showTab(tab) {
+      document.getElementById('login').style.display = tab === 'login' ? 'block' : 'none';
+      document.getElementById('signup').style.display = tab === 'signup' ? 'block' : 'none';
+
+      document.getElementById('login-tab').classList.toggle('active', tab === 'login');
+      document.getElementById('signup-tab').classList.toggle('active', tab === 'signup');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Quiz Time</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="quiz_intro_style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>QUIZ TIME!!</h1>
+    <p>Attempt your quiz based on your area of interest.</p>
+    <button id="proceedTestBtn" class="btn">Proceed to Test</button>
+  </div>
+
+  <script>
+    document.getElementById('proceedTestBtn').addEventListener('click', () => {
+      // Navigate to the quiz test page (to be implemented later)
+      location.href = 'quiz_test.html';
+    });
+  </script>
+</body>
+</html>
